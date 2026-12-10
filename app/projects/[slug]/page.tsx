@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Github, ExternalLink } from "lucide-react";
-import { projects, profile } from "@/lib/portfolio-data";
+import { ogImage, projects, profile } from "@/lib/portfolio-data";
 import { ConfirmNote } from "@/components/section-heading";
 
 type Params = { slug: string };
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title,
     description: project.summary,
     alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: { title, description: project.summary, url: `/projects/${project.slug}` },
+    openGraph: { title, description: project.summary, url: `/projects/${project.slug}`, images: [ogImage] },
   };
 }
 

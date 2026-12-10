@@ -6,6 +6,16 @@ import type { Achievement, Experience, Project, SkillGroup } from "./portfolio-t
 
 export const siteUrl = "https://ai-engineer-portfolio-five.vercel.app";
 
+// Link-preview thumbnail (LinkedIn, WhatsApp, X). A static JPEG (~80 KB) so every app shows it.
+// Its highlights match `achievements` below; regenerate it if those change.
+export const ogImage = {
+  url: "/images/og-thumbnail.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Harshini A — B.Tech AI & Data Science, Coimbatore Institute of Technology. Software engineering portfolio.",
+};
+
 export const profile = {
   name: "Harshini A",
   headline: "AI & Data Science Undergraduate · Applied AI · Software Engineering",

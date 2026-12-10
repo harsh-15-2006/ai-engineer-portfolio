@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { MotionProvider, ScrollProgress } from "@/components/motion";
-import { profile, siteUrl } from "@/lib/portfolio-data";
+import { ogImage, profile, siteUrl } from "@/lib/portfolio-data";
 import { Intro } from "@/components/intro";
 import "./globals.css";
 
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   keywords: ["Harshini A", "AI and Data Science", "Coimbatore Institute of Technology", "software engineering intern", "FastAPI", "React", "OR-Tools", "IoT"],
   authors: [{ name: profile.name, url: siteUrl }],
   alternates: { canonical: "/" },
-  openGraph: { title, description, type: "profile", url: "/", siteName: `${profile.name} — Portfolio` },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title, description, type: "profile", url: "/", siteName: `${profile.name} — Portfolio`, images: [ogImage] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 };
 
 export const viewport: Viewport = {
