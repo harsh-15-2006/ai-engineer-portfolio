@@ -5,6 +5,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { MotionProvider, ScrollProgress } from "@/components/motion";
 import { profile, siteUrl } from "@/lib/portfolio-data";
+import { Intro } from "@/components/intro";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
@@ -45,8 +46,15 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${dmMono.variable} ${inter.variable} bg-[#0B0B0B]`}>
+    <html lang="en" suppressHydrationWarning className={`${spaceGrotesk.variable} ${dmMono.variable} ${inter.variable} bg-[#0B0B0B]`}>
       <body className="overflow-x-hidden bg-[#0B0B0B] font-sans text-[#F0F4FF] antialiased">
+        {/* Runs before first paint: skip the intro if it already played in this tab. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("introSeen"))document.documentElement.dataset.intro="seen"}catch(e){}`,
+          }}
+        />
+        <Intro />
         <a href="#main" className="skip-link">Skip to content</a>
         <MotionProvider>
           <ScrollProgress />

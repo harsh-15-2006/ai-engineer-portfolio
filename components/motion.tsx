@@ -168,7 +168,7 @@ export function HeroIntro({ children, className }: { children: React.ReactNode; 
 
 export function HeroLine({ children, className = "", step = 0 }: { children: React.ReactNode; className?: string; step?: number }) {
   return (
-    <div className={`hero-rise ${className}`} style={{ animationDelay: `${0.1 + step * 0.12}s` }}>
+    <div className={`hero-rise ${className}`} style={{ animationDelay: `calc(var(--intro-delay, 0s) + ${0.1 + step * 0.12}s)` }}>
       {children}
     </div>
   );
