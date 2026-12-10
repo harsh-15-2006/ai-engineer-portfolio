@@ -7,7 +7,7 @@ import type { Achievement, Experience, Project, SkillGroup } from "./portfolio-t
 export const siteUrl = "https://ai-engineer-portfolio-five.vercel.app";
 
 // Link-preview thumbnail (LinkedIn, WhatsApp, X). A static JPEG (~80 KB) so every app shows it.
-// Its highlights match `achievements` below; regenerate it if those change.
+// Shows name, degree, college and stack only.
 export const ogImage = {
   url: "/images/og-thumbnail.jpg",
   width: 1200,
