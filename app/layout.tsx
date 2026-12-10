@@ -1,83 +1,63 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, DM_Mono, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
+import { MotionProvider, ScrollProgress } from "@/components/motion";
+import { profile, siteUrl } from "@/lib/portfolio-data";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-dm-mono",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const title = `${profile.name} — AI & Data Science Undergraduate | Software Engineering Portfolio`;
+const description =
+  "Portfolio of Harshini A, B.Tech AI & Data Science student at Coimbatore Institute of Technology. Project case studies in FastAPI, React, OR-Tools optimisation and IoT, with internship experience and hackathon results.";
 
 export const metadata: Metadata = {
-  title: "Harshini A | AI Engineer & IoT Developer",
-  description:
-    "Portfolio of Harshini A — AI Engineer, IoT Developer, and ML Researcher. Building intelligent systems that bridge cutting-edge AI and real-world impact.",
-  keywords: [
-    "AI Engineer",
-    "IoT Developer",
-    "Machine Learning",
-    "TensorFlow",
-    "Python",
-    "React",
-    "FastAPI",
-    "Portfolio",
-  ],
-  authors: [{ name: "Harshini A" }],
-  openGraph: {
-    title: "Harshini A | AI Engineer & IoT Developer",
-    description:
-      "Building intelligent systems that bridge cutting-edge AI and real-world impact.",
-    type: "website",
-    url: "https://ai-engineer-portfolio-five.vercel.app",
-    images: [
-    {
-    url: "https://ai-engineer-portfolio-five.vercel.app/og-image.png",
-    width: 1200,
-    height: 630,
-    alt: "Harshini A — AI & IoT Engineering Portfolio",
-    },
-    ],
-    },
-    twitter: {
-    card: "summary_large_image",
-    title: "Harshini A | AI Engineer & IoT Developer",
-    description: "Building intelligent systems that bridge cutting-edge AI and real-world impact.",
-    images: ["https://ai-engineer-portfolio-five.vercel.app/og-image.png"],
-    },
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: "%s" },
+  description,
+  keywords: ["Harshini A", "AI and Data Science", "Coimbatore Institute of Technology", "software engineering intern", "FastAPI", "React", "OR-Tools", "IoT"],
+  authors: [{ name: profile.name, url: siteUrl }],
+  alternates: { canonical: "/" },
+  openGraph: { title, description, type: "profile", url: "/", siteName: `${profile.name} — Portfolio` },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050508",
+  themeColor: "#0B0B0B",
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: siteUrl,
+  email: `mailto:${profile.email}`,
+  jobTitle: "B.Tech student, Artificial Intelligence and Data Science",
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Coimbatore Institute of Technology" },
+  sameAs: [profile.github, profile.linkedin].filter(Boolean),
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${dmMono.variable} ${inter.variable} bg-[#050508]`}
-    >
-      <body className="font-sans antialiased bg-[#050508] text-[#F0F4FF] overflow-x-hidden">
-        {children}
+    <html lang="en" className={`${spaceGrotesk.variable} ${dmMono.variable} ${inter.variable} bg-[#0B0B0B]`}>
+      <body className="overflow-x-hidden bg-[#0B0B0B] font-sans text-[#F0F4FF] antialiased">
+        <a href="#main" className="skip-link">Skip to content</a>
+        <MotionProvider>
+          <ScrollProgress />
+          <Navbar />
+          {children}
+          <Footer />
+        </MotionProvider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>

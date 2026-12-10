@@ -1,276 +1,128 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Mail, Github, MapPin, Send, Loader2 } from "lucide-react";
+import { Mail, Github, Linkedin, MapPin, Copy, Check, Send } from "lucide-react";
+import { profile } from "@/lib/portfolio-data";
+import { SectionHeading } from "@/components/section-heading";
+import { Reveal } from "@/components/motion";
 
-const contactInfo = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "harshinicat15@gmail.com",
-    href: "mailto:harshinicat15@gmail.com",
-  },
-  {
-    icon: Github,
-    label: "GitHub",
-    value: "View GitHub Projects",
-    href: "https://github.com",
-  },
-];
-
-const subjectOptions = [
-  { value: "", label: "Select a subject" },
-  { value: "job", label: "Job Opportunity" },
-  { value: "collaboration", label: "Collaboration" },
-  { value: "other", label: "Other" },
-];
-
+/**
+ * There is no mail backend on this site, so the form does not pretend to send anything.
+ * It builds a mailto: link and opens the visitor's own email app with the message filled in.
+ * The email address is also shown with a copy button for visitors without a mail app.
+ */
 export function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [form, setForm] = useState({ name: "", subject: "", message: "" });
+  const [copied, setCopied] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(
+    form.subject || `Portfolio enquiry from ${form.name || "a visitor"}`
+  )}&body=${encodeURIComponent(`${form.message}\n\n— ${form.name}`)}`;
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    setFormData({ name: "", email: "", subject: "", message: "" });
-
-    // Reset success message after 3 seconds
-    setTimeout(() => setIsSubmitted(false), 3000);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
+  const field =
+    "w-full rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3 text-[#F0F4FF] placeholder-[#6B7280] focus:border-[#E50914] focus:outline-none focus:ring-1 focus:ring-[#E50914]";
 
   return (
-    <section id="contact" className="relative py-24 bg-[#0a0a12]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16">
-          {/* Left side - Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
-            <div>
-              <h2
-                className="text-4xl sm:text-5xl font-bold text-[#F0F4FF]"
-                style={{ fontFamily: "var(--font-space-grotesk)" }}
-              >
-                {"Let's Build"}
-                <br />
-                <span className="text-gradient-cyan">Something Meaningful</span>
-              </h2>
-              <p className="mt-4 text-[#6B7280] text-lg">
-                {"Interested in AI, IoT, intelligent systems, or collaborative engineering projects? Let's connect and build impactful technology solutions."}
-              </p>
-            </div>
+    <section id="contact" aria-labelledby="contact-title" className="relative py-24 bg-[#141414]">
+      <div className="max-w-[1400px] px-4 sm:px-6 lg:px-10">
+        <SectionHeading
+          id="contact-title"
+          eyebrow="08 · Contact"
+          title="Contact"
+          intro="I am looking for internships in software engineering, applied AI/ML or full-stack development. Email is the fastest way to reach me."
+        />
 
-            {/* Contact cards */}
-            <div className="space-y-4">
-              {contactInfo.map((item, i) => (
-                <motion.a
-                  key={item.label}
-                  href={item.href}
+        <Reveal className="grid gap-10 lg:grid-cols-2">
+          <ul className="space-y-4">
+            <li className="flex flex-wrap items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-4">
+              <Mail className="h-5 w-5 text-[#FF4D57]" aria-hidden />
+              <a href={`mailto:${profile.email}`} className="text-[#F0F4FF] hover:text-[#FF4D57] underline-offset-4 hover:underline">
+                {profile.email}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="ml-auto inline-flex items-center gap-1 rounded-md border border-white/10 px-2 py-1 text-xs text-[#9CA3AF] hover:border-[#E50914] hover:text-[#FF4D57]"
+              >
+                {copied ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
+                {copied ? "Copied" : "Copy"}
+              </button>
+              <span className="sr-only" aria-live="polite">{copied ? "Email address copied" : ""}</span>
+            </li>
+            <li>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-4 text-[#F0F4FF] hover:border-[#E50914]/40 hover:text-[#FF4D57]"
+              >
+                <Github className="h-5 w-5 text-[#FF4D57]" aria-hidden />
+                {profile.github.replace("https://", "")}
+              </a>
+            </li>
+            {profile.linkedin ? (
+              <li>
+                <a
+                  href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="flex items-center gap-4 p-4 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.05)] rounded-xl hover:border-[rgba(0,212,255,0.3)] hover:shadow-[0_0_20px_rgba(0,212,255,0.1)] transition-all duration-300 group"
+                  className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-4 text-[#F0F4FF] hover:border-[#E50914]/40 hover:text-[#FF4D57]"
                 >
-                  <div className="p-3 bg-[rgba(0,212,255,0.05)] rounded-lg group-hover:bg-[rgba(0,212,255,0.1)] transition-colors">
-                    <item.icon className="w-5 h-5 text-[#00D4FF]" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#6B7280] uppercase tracking-wider">
-                      {item.label}
-                    </p>
-                    <p className="text-[#F0F4FF] group-hover:text-[#00D4FF] transition-colors">
-                      {item.value}
-                    </p>
-                  </div>
-                </motion.a>
-              ))}
-            </div>
+                  <Linkedin className="h-5 w-5 text-[#FF4D57]" aria-hidden />
+                  LinkedIn
+                </a>
+              </li>
+            ) : null}
+            <li className="flex items-center gap-3 p-4 text-[#9CA3AF]">
+              <MapPin className="h-5 w-5 text-[#FF4D57]" aria-hidden />
+              {profile.location}
+            </li>
+          </ul>
 
-            {/* Location */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex items-center gap-2 text-[#6B7280]"
-            >
-              <MapPin className="w-5 h-5 text-[#00D4FF]" />
-              <span>Based in Tamil Nadu, India 🇮🇳</span>
-            </motion.div>
-          </motion.div>
-
-          {/* Right side - Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="relative"
+          <form
+            className="space-y-4 rounded-2xl border border-white/5 bg-white/[0.02] p-6"
+            onSubmit={(e) => {
+              e.preventDefault();
+              window.location.href = mailto;
+            }}
           >
-            <div className="p-8 bg-[rgba(255,255,255,0.02)] border border-[rgba(0,212,255,0.1)] rounded-2xl backdrop-blur-sm">
-              {isSubmitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex flex-col items-center justify-center py-12 text-center"
-                >
-                  <div className="w-16 h-16 bg-[rgba(0,255,179,0.1)] rounded-full flex items-center justify-center mb-4">
-                    <Send className="w-8 h-8 text-[#00FFB3]" />
-                  </div>
-                  <h3 className="text-xl font-bold text-[#F0F4FF]">Message Sent!</h3>
-                  <p className="mt-2 text-[#6B7280]">
-                    {"Thanks for reaching out. I'll get back to you soon!"}
-                  </p>
-                </motion.div>
-              ) : (
-                <div className="space-y-6">
-                  {/* Name */}
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="block text-sm text-[#6B7280] mb-2"
-                    >
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.1)] rounded-lg text-[#F0F4FF] placeholder-[#4B5563] focus:outline-none focus:border-[#00D4FF] focus:ring-1 focus:ring-[#00D4FF] transition-all"
-                      placeholder="Your name"
-                    />
-                  </div>
-
-                  {/* Email */}
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-sm text-[#6B7280] mb-2"
-                    >
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.1)] rounded-lg text-[#F0F4FF] placeholder-[#4B5563] focus:outline-none focus:border-[#00D4FF] focus:ring-1 focus:ring-[#00D4FF] transition-all"
-                      placeholder="your.email@example.com"
-                    />
-                  </div>
-
-                  {/* Subject */}
-                  <div>
-                    <label
-                      htmlFor="subject"
-                      className="block text-sm text-[#6B7280] mb-2"
-                    >
-                      Subject
-                    </label>
-                    <select
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.1)] rounded-lg text-[#F0F4FF] focus:outline-none focus:border-[#00D4FF] focus:ring-1 focus:ring-[#00D4FF] transition-all appearance-none cursor-pointer"
-                      style={{
-                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`,
-                        backgroundRepeat: "no-repeat",
-                        backgroundPosition: "right 12px center",
-                        backgroundSize: "16px",
-                      }}
-                    >
-                      {subjectOptions.map((option) => (
-                        <option
-                          key={option.value}
-                          value={option.value}
-                          className="bg-[#0a0a12] text-[#F0F4FF]"
-                        >
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {/* Message */}
-                  <div>
-                    <label
-                      htmlFor="message"
-                      className="block text-sm text-[#6B7280] mb-2"
-                    >
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows={4}
-                      className="w-full px-4 py-3 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.1)] rounded-lg text-[#F0F4FF] placeholder-[#4B5563] focus:outline-none focus:border-[#00D4FF] focus:ring-1 focus:ring-[#00D4FF] transition-all resize-none"
-                      placeholder="Tell me about your project or idea..."
-                    />
-                  </div>
-
-                  {/* Submit button */}
-                  <motion.button
-                    type="button"
-                    onClick={handleSubmit}
-                    disabled={isSubmitting}
-                    className="w-full py-4 bg-gradient-to-r from-[#00D4FF] to-[#00FFB3] text-[#050508] font-semibold rounded-lg hover:shadow-[0_0_30px_rgba(0,212,255,0.5)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.99 }}
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-5 h-5 animate-spin" />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-5 h-5" />
-                        Send Message
-                      </>
-                    )}
-                  </motion.button>
-                </div>
-              )}
+            <p className="text-sm text-[#9CA3AF]">
+              This form opens your email app with the message filled in. Nothing is sent until you press send there.
+            </p>
+            <div>
+              <label htmlFor="c-name" className="mb-1 block text-sm text-[#9CA3AF]">Your name</label>
+              <input id="c-name" required className={field} value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" />
             </div>
-          </motion.div>
-        </div>
+            <div>
+              <label htmlFor="c-subject" className="mb-1 block text-sm text-[#9CA3AF]">Subject</label>
+              <input id="c-subject" className={field} value={form.subject} placeholder="Internship opportunity"
+                onChange={(e) => setForm({ ...form, subject: e.target.value })} />
+            </div>
+            <div>
+              <label htmlFor="c-message" className="mb-1 block text-sm text-[#9CA3AF]">Message</label>
+              <textarea id="c-message" required rows={5} className={`${field} resize-none`} value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })} />
+            </div>
+            <button
+              type="submit"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#E50914] py-3 font-semibold text-white hover:bg-[#F6121D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E50914]"
+            >
+              <Send className="h-4 w-4" aria-hidden />
+              Open in my email app
+            </button>
+          </form>
+        </Reveal>
       </div>
     </section>
   );

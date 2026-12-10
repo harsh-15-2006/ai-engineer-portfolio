@@ -5,39 +5,39 @@
 
 :root {
   /* Neural Noir Color System */
-  --bg-primary: #050508;
-  --bg-secondary: #0a0a12;
+  --bg-primary: #0B0B0B;
+  --bg-secondary: #141414;
   --bg-card: rgba(255, 255, 255, 0.03);
-  --accent-cyan: #00D4FF;
-  --accent-mint: #00FFB3;
-  --accent-violet: #7B2FFF;
+  --accent-cyan: #E50914;
+  --accent-mint: #46D369;
+  --accent-violet: #B20710;
   --text-primary: #F0F4FF;
   --text-muted: #6B7280;
-  --border-glow: rgba(0, 212, 255, 0.1);
-  --glow-cyan: 0 0 40px rgba(0, 212, 255, 0.3);
-  --glow-violet: 0 0 40px rgba(123, 47, 255, 0.3);
-  --glow-mint: 0 0 40px rgba(0, 255, 179, 0.3);
+  --border-glow: rgba(229, 9, 20, 0.1);
+  --glow-cyan: 0 0 40px rgba(229, 9, 20, 0.3);
+  --glow-violet: 0 0 40px rgba(178, 7, 16, 0.3);
+  --glow-mint: 0 0 40px rgba(70, 211, 105, 0.3);
 
   /* Shadcn tokens mapped to Neural Noir */
-  --background: #050508;
+  --background: #0B0B0B;
   --foreground: #F0F4FF;
-  --card: #0a0a12;
+  --card: #141414;
   --card-foreground: #F0F4FF;
-  --popover: #0a0a12;
+  --popover: #141414;
   --popover-foreground: #F0F4FF;
-  --primary: #00D4FF;
-  --primary-foreground: #050508;
-  --secondary: #0a0a12;
+  --primary: #E50914;
+  --primary-foreground: #0B0B0B;
+  --secondary: #141414;
   --secondary-foreground: #F0F4FF;
-  --muted: #0a0a12;
+  --muted: #141414;
   --muted-foreground: #6B7280;
-  --accent: #7B2FFF;
+  --accent: #B20710;
   --accent-foreground: #F0F4FF;
   --destructive: #ef4444;
   --destructive-foreground: #F0F4FF;
-  --border: rgba(0, 212, 255, 0.1);
-  --input: rgba(0, 212, 255, 0.1);
-  --ring: #00D4FF;
+  --border: rgba(229, 9, 20, 0.1);
+  --input: rgba(229, 9, 20, 0.1);
+  --ring: #E50914;
   --radius: 0.625rem;
 }
 
@@ -89,12 +89,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 212, 255, 0.3);
+  background: rgba(229, 9, 20, 0.3);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 212, 255, 0.5);
+  background: rgba(229, 9, 20, 0.5);
 }
 
 /* Smooth scrolling */
@@ -104,33 +104,33 @@ html {
 
 /* Selection color */
 ::selection {
-  background: rgba(0, 212, 255, 0.3);
+  background: rgba(229, 9, 20, 0.3);
   color: var(--text-primary);
 }
 
 /* Glow utilities */
 .glow-cyan {
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 20px rgba(229, 9, 20, 0.4);
 }
 
 .glow-violet {
-  box-shadow: 0 0 20px rgba(123, 47, 255, 0.4);
+  box-shadow: 0 0 20px rgba(178, 7, 16, 0.4);
 }
 
 .glow-mint {
-  box-shadow: 0 0 20px rgba(0, 255, 179, 0.4);
+  box-shadow: 0 0 20px rgba(70, 211, 105, 0.4);
 }
 
 /* Text gradient utilities */
 .text-gradient-cyan {
-  background: linear-gradient(135deg, #00D4FF, #00FFB3);
+  background: linear-gradient(135deg, #E50914, #46D369);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-gradient-violet {
-  background: linear-gradient(135deg, #7B2FFF, #00D4FF);
+  background: linear-gradient(135deg, #B20710, #E50914);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -140,7 +140,7 @@ html {
 .border-gradient {
   border: 1px solid transparent;
   background: linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
-    linear-gradient(135deg, #00D4FF, #7B2FFF) border-box;
+    linear-gradient(135deg, #E50914, #B20710) border-box;
 }
 
 /* Pulse animation for live indicator */
@@ -199,4 +199,181 @@ html {
 
 .animate-blink {
   animation: blink 1s step-end infinite;
+}
+
+/* Accessibility */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #E50914;
+  color: #0B0B0B;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+:focus-visible {
+  outline: 2px solid #E50914;
+  outline-offset: 3px;
+}
+section[id] {
+  scroll-margin-top: 5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Motion and effects ---------- */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+/* Rotating gradient ring around the profile photo */
+.glow-ring {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 3px;
+  background: conic-gradient(from var(--angle), #E50914, #B20710, #46D369, #E50914);
+  animation: spin-angle 6s linear infinite;
+}
+.glow-ring::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  z-index: -1;
+  border-radius: 1.75rem;
+  background: inherit;
+  filter: blur(28px);
+  opacity: 0.45;
+}
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+/* Slowly moving gradient on the name */
+.text-shimmer {
+  background: linear-gradient(110deg, #f0f4ff 30%, #E50914 45%, #ff5a5f 55%, #f0f4ff 70%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+}
+/* Soft drifting colour blobs behind the hero */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: drift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, -40px) scale(1.15);
+  }
+  100% {
+    transform: translate(-40px, 30px) scale(0.95);
+  }
+}
+/* Gradient border that lights up on card hover */
+.card-glow {
+  position: relative;
+}
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.6), rgba(178, 7, 16, 0.4), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.group:hover .card-glow::before,
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+/* Hero entrance (CSS only, so it never depends on JavaScript) */
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ---------- Streaming theme ---------- */
+/* Slow zoom on the hero photo, like a title-screen backdrop */
+.hero-backdrop img {
+  animation: backdrop-zoom 22s ease-out both;
+}
+@keyframes backdrop-zoom {
+  from {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+  }
+}
+/* Horizontal poster rows */
+.row-scroll {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 1rem;
+}
+.row-scroll::-webkit-scrollbar {
+  display: none;
+}
+.row-scroll > * {
+  scroll-snap-align: start;
+}
+/* Big outlined ranking number beside a poster */
+.rank-number {
+  -webkit-text-stroke: 3px rgba(255, 255, 255, 0.55);
+  color: #0b0b0b;
 }

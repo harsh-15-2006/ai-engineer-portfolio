@@ -21,10 +21,12 @@ export function ParticleCanvas() {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    // Respect the visitor's reduced-motion setting: no animated background.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      canvas.width = canvas.parentElement?.clientWidth ?? window.innerWidth;
+      canvas.height = canvas.parentElement?.clientHeight ?? window.innerHeight;
     };
 
     resizeCanvas();
@@ -78,7 +80,7 @@ export function ParticleCanvas() {
         // Draw particle
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(0, 212, 255, 0.6)";
+        ctx.fillStyle = "rgba(229, 9, 20, 0.6)";
         ctx.fill();
 
         // Draw connections
@@ -91,7 +93,7 @@ export function ParticleCanvas() {
             ctx.beginPath();
             ctx.moveTo(particle.x, particle.y);
             ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `rgba(0, 212, 255, ${0.15 * (1 - dist2 / 120)})`;
+            ctx.strokeStyle = `rgba(229, 9, 20, ${0.15 * (1 - dist2 / 120)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -113,7 +115,7 @@ export function ParticleCanvas() {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 pointer-events-none z-0"
+      className="absolute inset-0 h-full w-full pointer-events-none z-0"
       style={{ opacity: 0.7 }}
     />
   );
